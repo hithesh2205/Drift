@@ -1,0 +1,43 @@
+{
+  "name": "drift",
+  "version": "0.1.0",
+  "description": "API contract drift detector: a proxy that learns JSON response shapes and flags silent backend changes",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "drift": "dist/src/cli/main.js"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "build:ui": "npm --prefix dashboard-ui run build",
+    "dev:ui": "npm --prefix dashboard-ui run dev",
+    "start": "node dist/src/index.js",
+    "mock": "node dist/mock-backend/server.js",
+    "traffic": "node dist/mock-backend/traffic.js",
+    "check": "node dist/src/cli/main.js check",
+    "bench": "node dist/bench/run.js"
+  },
+  "devDependencies": {
+    "@types/autocannon": "^7.12.7",
+    "@types/express": "^5.0.6",
+    "@types/http-proxy": "^1.17.17",
+    "@types/node": "^26.6.11",
+    "@types/ws": "^8.18.2",
+    "autocannon": "^9.0.0",
+    "mongodb-memory-server": "^11.4.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "http-proxy": "^1.18.1",
+    "mongoose": "^9.13.2",
+    "ws": "^8.23.1"
+  }
+}

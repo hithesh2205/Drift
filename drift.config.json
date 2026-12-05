@@ -1,0 +1,18 @@
+{
+  "target": "http://localhost:5000",
+  "port": 4000,
+  "learningSamples": 20,
+  "maxBodyBytes": 1048576,
+  "sampleRate": 1,
+  "reportNewFields": true,
+  "changeOrigin": true,
+  "maxQueueLength": 1000,
+  "mongoUri": "mongodb://localhost:27017/drift",
+  "flushIntervalMs": 3000,
+  "pathRules": [
+    {
+      "pattern": "[a-z]{2}-[A-Z]{2}",
+      "placeholder": ":locale"
+    }
+  ]
+}

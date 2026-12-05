@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+dashboard-ui/node_modules/
+dashboard-ui/dist/
+.env
+
+# Personal interview notes (not for the public repo)
+docs/interview-guide.md
