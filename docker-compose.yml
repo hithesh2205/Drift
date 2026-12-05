@@ -1,0 +1,62 @@
+# Full demo with one command:   docker compose up --build
+#
+#   Dashboard:      http://localhost:4000/__drift/
+#   Break the API:  curl -X POST localhost:5000/__mutate -H "content-type: application/json" -d '{"mode":"age_to_string"}'
+#   Fix it again:   same, with {"mode":"none"}
+
+services:
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo-data:/data/db # contracts and events survive `docker compose down`
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # The "real" backend Drift sits in front of. Port 5000 is published only so
+  # you can call /__mutate from your machine.
+  mock-backend:
+    build: .
+    image: drift-app:local
+    command: ["node", "dist/mock-backend/server.js"]
+    environment:
+      PORT: "5000"
+    ports:
+      - "5000:5000"
+
+  drift:
+    build: .
+    image: drift-app:local
+    environment:
+      DRIFT_TARGET: http://mock-backend:5000
+      DRIFT_MONGO_URI: mongodb://mongo:27017/drift
+    ports:
+      - "4000:4000"
+    depends_on:
+      mongo:
+        condition: service_healthy
+      mock-backend:
+        condition: service_started
+    healthcheck:
+      # busybox wget ships with the alpine image, so no curl needed
+      test: ["CMD", "wget", "-qO-", "http://localhost:4000/__drift/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Plays the frontend: calls the API through Drift and reports which fields it reads.
+  traffic:
+    build: .
+    image: drift-app:local
+    command: ["node", "dist/mock-backend/traffic.js"]
+    environment:
+      DRIFT_URL: http://drift:4000
+      INTERVAL_MS: "300"
+    depends_on:
+      drift:
+        condition: service_healthy
+
+volumes:
+  mongo-data:

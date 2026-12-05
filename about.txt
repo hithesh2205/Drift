@@ -1,0 +1,7 @@
+Project: DRIFT
+target: A small team consuming an undocumented or third-party API, or someone testing a backend migration
+
+teams usually solve the problem which we try to solve with OpenAPI and contract tests, and Drift is for the cases where they don’t have those
+
+Backend changes that break the frontend without any error do happen, and they’re hard to debug because nothing crashes.
+It hurts most with third-party APIs you don’t control (payment providers, weather, maps), with legacy backends that have no docs or spec, and with teams where frontend and backend are separate and communicate poorly.

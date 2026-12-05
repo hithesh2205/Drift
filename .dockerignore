@@ -1,0 +1,8 @@
+node_modules
+dashboard-ui/node_modules
+dist
+dashboard-ui/dist
+coverage
+.git
+.env
+*.log
